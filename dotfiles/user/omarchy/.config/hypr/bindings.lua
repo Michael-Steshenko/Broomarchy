@@ -31,8 +31,22 @@ o.bind("SUPER + SHIFT + ALT + X", "X Post", { webapp = "https://x.com/compose/po
 
 -- Add extra bindings below.
 
--- TODO: currently SUPER + W closes app, can I make it Super + Q instead,
--- TODO: and SUPER + W to close window.
+-- SUPER + Q closes app (replaces default SUPER + W behavior).
+hl.unbind("SUPER + W")
+hl.bind("SUPER + Q", hl.dsp.window.close(), { desc = "Close app" })
+
+-- SUPER + W closes tab in Chromium, otherwise closes the window.
+hl.bind("SUPER + W", function()
+    local win = hl.get_active_window()
+    if win and (win.class:lower():find("chromium") or win.class:lower():find("chrome")) then
+        hl.timer(function()
+            hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL", key = "W", window = "activewindow" }))
+        -- 1 ms timeout prevents the w key from being "stuck"
+        end, { timeout = 1, type = "oneshot" })
+    else
+        hl.dispatch(hl.dsp.window.close())
+    end
+end, { desc = "Close window/tab" })
 
 -- TODO add mail app, Thunderbird or Omarchy default?
 -- TODO add Calendar app, Thunderbird? or Omarchy default?
