@@ -31,17 +31,30 @@ o.bind("SUPER + SHIFT + ALT + X", "X Post", { webapp = "https://x.com/compose/po
 
 -- Add extra bindings below.
 
--- SUPER + Q closes app (replaces default SUPER + W behavior).
+-- SUPER + Q quits the app across all workspaces (like MacOS Cmd + Q).
 hl.unbind("SUPER + W")
-hl.bind("SUPER + Q", hl.dsp.window.close(), { desc = "Close app" })
+hl.bind("SUPER + Q", function()
+    local win = hl.get_active_window()
+    if not win then return end
+    local target_class = win.class
+    local pids = {}
+    for _, w in ipairs(hl.get_windows()) do
+        if w.class == target_class then
+            pids[w.pid] = true
+        end
+    end
+    for pid, _ in pairs(pids) do
+        hl.dispatch(hl.dsp.exec_cmd("kill " .. pid))
+    end
+end, { desc = "Quit app" })
 
--- SUPER + W closes tab in Chromium, otherwise closes the window.
+-- SUPER + W closes tab in Chromium, otherwise closes the window (Like MacOS Cmd + W).
 hl.bind("SUPER + W", function()
     local win = hl.get_active_window()
     if win and (win.class:lower():find("chromium") or win.class:lower():find("chrome")) then
         hl.timer(function()
             hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL", key = "W", window = "activewindow" }))
-        -- 1 ms timeout prevents the w key from being "stuck"
+        -- 1 ms timeout prevents the w key from being "stuck" after shortcut activation
         end, { timeout = 1, type = "oneshot" })
     else
         hl.dispatch(hl.dsp.window.close())
