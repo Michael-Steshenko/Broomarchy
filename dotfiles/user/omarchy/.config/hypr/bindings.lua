@@ -31,6 +31,13 @@ o.bind("SUPER + SHIFT + ALT + X", "X Post", { webapp = "https://x.com/compose/po
 
 -- Add extra bindings below.
 
+-- Remap window group cycling from Super+Alt+Tab to Ctrl+Tab
+-- these are the same binding Chromium uses for tab switching
+-- to create a window group use Super+G
+hl.unbind("SUPER + ALT + SHIFT + TAB")
+hl.bind("CTRL + TAB", hl.dsp.group.next(), { desc = "Next in group" })
+hl.bind("CTRL + SHIFT + TAB", hl.dsp.group.prev(), { desc = "Prev in group" })
+
 -- SUPER + Q quits the app across all workspaces (like MacOS Cmd + Q).
 hl.unbind("SUPER + W")
 hl.bind("SUPER + Q", function()
