@@ -1,0 +1,6 @@
+# make the lyrics on the casting device sync with the music
+async
+# show cover art
+ca
+# Use "tapered" (curved) volume profile. Makes adjusting volume from the casting device more natural
+taper

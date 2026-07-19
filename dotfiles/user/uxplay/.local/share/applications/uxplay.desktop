@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+# Add (Airplay) to the name so I can search it using the AirPlay keyboard in Elephnat
+Name=UxPlayer (AirPlay)
+GenericName=AirPlay server
+Exec=/usr/bin/uxplay
+Icon=computer-apple-ipad-symbolic
+Terminal=true
+Categories=AudioVideo;
+Comment=AirPlay Unix mirroring server
+Keywords=airplay;casting;mirroring;apple;
