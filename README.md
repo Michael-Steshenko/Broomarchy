@@ -100,3 +100,7 @@ To fix this on an Arch-based system, you need to ensure the modern firewall tran
    ```bash
    sudo chmod +x /etc/libvirt/hooks/network
    ```
+
+## UxPlay
+Install via `Omarchy Menu -> Install -> AUR -> uxplay`.  
+We use **UxPlay** as an AirPlay receiver. It allows you to cast your screen or stream audio (e.g., Apple Music) from Apple devices directly to this machine. You can launch it directly from your desktop app menu.
