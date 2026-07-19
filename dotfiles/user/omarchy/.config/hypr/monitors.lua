@@ -13,7 +13,7 @@ local m_27_inch_1440p = {
     gdk_scale = 2,
     monitor_scale = 2,
     monitor_mode = "2560x1440@60",
-    monitor_position = "auto-up"
+    monitor_position = "auto-center-up"
 }
 
 
