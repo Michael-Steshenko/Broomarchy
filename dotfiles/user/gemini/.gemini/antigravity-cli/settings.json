@@ -1,0 +1,17 @@
+{
+  "altScreenMode": "always",
+  "enableTerminalSandbox": true,
+  "model": "Gemini 4 Neon (Medium)",
+  "statusLine": {
+    "type": "command",
+    "command": "/home/michael/.local/bin/agy-statusline",
+    "stack_with_default": true
+  },
+  "trustedWorkspaces": [
+    "/home/michael/projects/broomarchy",
+    "/home/michael/projects/pihole",
+    "/home/michael/projects/elephant",
+    "/home/michael/projects/elephant-fork",
+    "/home/michael/projects/empty"
+  ]
+}
