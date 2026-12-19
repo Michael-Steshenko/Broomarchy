@@ -31,7 +31,7 @@ hl.device({
 -- T480 trackpoint
 hl.device({
   name = "tpps/2-ibm-trackpoint",
-  sensitivity = -0.25,
+  sensitivity = -0.15,
   natural_scroll = false,
   scroll_factor = 0.8,
 })
